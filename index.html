@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mbuya Dorcas Hospital | World-Class Healthcare · Harare, Zimbabwe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --blue:       #0B3D91;
+  --blue-mid:   #1552B8;
+  --blue-light: #EBF0FB;
+  --sky:        #4A90D9;
+  --sky-pale:   #F0F6FF;
+  --white:      #FFFFFF;
+  --off:        #F7F8FC;
+  --paper:      #FAFAF8;
+  --stone:      #F2F1EE;
+  --ink:        #0D0D14;
+  --ink-mid:    #2E2E3A;
+  --ink-soft:   #5A5A72;
+  --ink-ghost:  #9696AA;
+  --gold:       #B8862A;
+  --gold-pale:  #FDF6E8;
+  --red:        #C0392B;
+  --green:      #1B7A4A;
+  --border:     rgba(13,13,20,0.08);
+  --r:          4px;
+  --s1: 0 1px 4px rgba(0,0,0,0.06);
+  --s2: 0 4px 16px rgba(11,61,145,0.10);
+  --s3: 0 12px 40px rgba(11,61,145,0.14);
+  --s4: 0 24px 70px rgba(11,61,145,0.18);
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:'Inter',sans-serif;border:none;background:none}
+
+/* ═══════════════════════════════════════════
+   UTILITY BAR
+═══════════════════════════════════════════ */
+.ubar{
+  background:var(--blue);
+  height:40px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ubar-l,.ubar-r{display:flex;align-items:center;gap:20px}
+.ubar span,.ubar a{
+  font-size:.7rem;color:rgba(255,255,255,.7);
+  display:flex;align-items:center;gap:6px;
+  transition:color .2s;
+}
+.ubar a:hover{color:#fff}
+.ubar i{font-size:.65rem;color:rgba(255,255,255,.5)}
+.ubar-divider{width:1px;height:14px;background:rgba(255,255,255,.15)}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#nav{
+  position:sticky;top:0;z-index:999;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:0 5%;height:76px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:box-shadow .3s;
+}
+#nav.shadow{box-shadow:var(--s3)}
+.nlogo{display:flex;align-items:center;gap:13px}
+.nlogo-mark{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--blue);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  overflow:hidden;
+}
+.nlogo-mark img{width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}
+.nlogo-mark .fb{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff}
+.nlogo-words strong{
+  display:block;font-size:.92rem;font-weight:600;
+  color:var(--ink);letter-spacing:-.2px;
+}
+.nlogo-words span{
+  font-size:.6rem;font-weight:500;color:var(--blue);
+  letter-spacing:2px;text-transform:uppercase;
+}
+.nmenu{display:flex;align-items:center;gap:2px}
+.nmenu a{
+  padding:8px 14px;border-radius:var(--r);
+  font-size:.8rem;font-weight:500;color:var(--ink-soft);
+  transition:all .2s;
+}
+.nmenu a:hover,.nmenu a.active{color:var(--blue);background:var(--blue-light)}
+.nbtns{display:flex;align-items:center;gap:8px}
+.btn-emergency{
+  display:flex;align-items:center;gap:7px;
+  background:var(--red);color:#fff;
+  padding:9px 18px;border-radius:var(--r);
+  font-size:.75rem;font-weight:600;
+  transition:background .2s;
+}
+.btn-emergency:hover{background:#a93226}
+.btn-emergency i{animation:ring 2.5s infinite}
+@keyframes ring{0%,100%,30%{transform:rotate(0)}10%{transform:rotate(-18deg)}20%{transform:rotate(18deg)}}
+.btn-book{
+  display:flex;align-items:center;gap:7px;
+  background:var(--blue);color:#fff;
+  padding:9px 20px;border-radius:var(--r);
+  font-size:.78rem;font-weight:600;
+  transition:background .2s;
+}
+.btn-book:hover{background:var(--blue-mid)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:6px;cursor:pointer}
+.hbg span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s}
+
+/* DRAWER */
+.drw-bg{display:none;position:fixed;inset:0;background:rgba(13,13,20,.5);z-index:1100;opacity:0;transition:opacity .3s}
+.drw-bg.open{display:flex;opacity:1}
+.drw{
+  background:var(--white);width:min(320px,85%);height:100%;
+  padding:28px 26px;display:flex;flex-direction:column;
+  transform:translateX(-100%);transition:transform .35s ease;
+}
+.drw-bg.open .drw{transform:translateX(0)}
+.drw-x{align-self:flex-end;font-size:1.1rem;color:var(--ink-soft);margin-bottom:22px;background:none;border:none;cursor:pointer}
+.drw a{padding:13px 0;font-size:.95rem;font-weight:500;color:var(--ink);border-bottom:1px solid var(--border);display:block;transition:color .2s}
+.drw a:hover{color:var(--blue)}
+.drw-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+
+/* ═══════════════════════════════════════════
+   SECTION ATOMS
+═══════════════════════════════════════════ */
+.wrap{max-width:1200px;margin:0 auto;padding:0 5%}
+.sec{padding:100px 5%}
+.sec-inner{max-width:1200px;margin:0 auto}
+
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--blue);border-radius:2px;flex-shrink:0}
+.eyebrow span{font-size:.67rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--blue)}
+
+.h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3vw,2.9rem);font-weight:700;color:var(--ink);line-height:1.12;margin-bottom:16px}
+.h2 em{font-style:italic;color:var(--blue);font-weight:400}
+.h2 .alt{color:var(--gold)}
+
+.lead{font-size:.93rem;color:var(--ink-soft);line-height:1.85;font-weight:300;margin-bottom:24px}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:52px}
+
+/* ═══════════════════════════════════════════
+   1. HERO
+═══════════════════════════════════════════ */
+#hero{
+  position:relative;min-height:94vh;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(115deg,#0B3D91 0%,#0a2d6e 55%,#061c45 100%);
+}
+.hero-bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1600&q=80') center/cover;
+  opacity:.12;mix-blend-mode:luminosity;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+.hero-glow{
+  position:absolute;right:-5%;bottom:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,144,217,.2) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;padding:0 5%;width:100%;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:100px;padding:5px 14px 5px 8px;margin-bottom:28px;
+}
+.hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-badge span{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:1.5px;text-transform:uppercase}
+
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,4.5vw,4.2rem);
+  font-weight:700;color:#fff;line-height:1.05;margin-bottom:22px;
+}
+.hero-h1 em{font-style:italic;color:#93C5FD;font-weight:400}
+.hero-h1 .line3{display:block}
+
+.hero-p{font-size:.97rem;color:rgba(255,255,255,.65);line-height:1.82;max-width:500px;font-weight:300;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+.hero-actions .btn-book{padding:13px 28px;font-size:.82rem}
+.hero-btn-ghost{
+  display:flex;align-items:center;gap:8px;
+  border:1.5px solid rgba(255,255,255,.25);color:#fff;
+  padding:12px 24px;border-radius:var(--r);
+  font-size:.82rem;font-weight:500;
+  transition:all .25s;
+}
+.hero-btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+
+.hero-kpis{display:flex;gap:32px;flex-wrap:wrap;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}
+.kpi strong{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;color:#fff;line-height:1;
+}
+.kpi span{font-size:.68rem;color:rgba(255,255,255,.5);letter-spacing:.5px;margin-top:4px;display:block}
+
+/* Hero right — image card stack */
+.hero-right{position:relative}
+.hero-img-main{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:8px;box-shadow:var(--s4);display:block;
+}
+.hero-card-float{
+  position:absolute;bottom:28px;left:-28px;
+  background:#fff;border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--s4);
+  display:flex;align-items:center;gap:12px;min-width:200px;
+  animation:cardFloat 4s ease-in-out infinite;
+}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hcard-ic{width:38px;height:38px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hcard-ic i{color:var(--blue);font-size:.9rem}
+.hcard-txt h4{font-size:.8rem;font-weight:700;color:var(--ink)}
+.hcard-txt p{font-size:.68rem;color:var(--ink-ghost);margin-top:2px}
+
+.hero-card-float2{
+  position:absolute;top:28px;right:-20px;
+  background:#fff;border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--s4);
+  animation:cardFloat2 5s ease-in-out infinite;
+}
+@keyframes cardFloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.hc2-inner{display:flex;align-items:center;gap:10px}
+.hc2-avs{display:flex}
+.hc2-av{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;margin-left:-8px}
+.hc2-av:first-child{margin-left:0}
+.hc2-txt{font-size:.72rem;font-weight:600;color:var(--ink);line-height:1.3}
+.hc2-txt span{color:var(--ink-ghost);font-weight:400;display:block;font-size:.66rem}
+
+/* ═══════════════════════════════════════════
+   2. QUICKLINKS BAR
+═══════════════════════════════════════════ */
+.qbar{background:var(--off);border-bottom:1px solid var(--border)}
+.qbar-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.qitem{
+  padding:22px 18px;display:flex;align-items:center;gap:12px;
+  border-right:1px solid var(--border);cursor:pointer;
+  transition:background .2s;position:relative;
+}
+.qitem:last-child{border-right:none}
+.qitem:hover{background:var(--blue-light)}
+.qitem:hover .qi-lbl{color:var(--blue)}
+.qi-ic{width:38px;height:38px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.qitem:hover .qi-ic{background:var(--blue);color:#fff}
+.qi-ic i{color:var(--blue);font-size:.85rem;transition:color .2s}
+.qitem:hover .qi-ic i{color:#fff}
+.qi-txt h4{font-size:.8rem;font-weight:600;color:var(--ink);line-height:1.2}
+.qi-txt p{font-size:.68rem;color:var(--ink-ghost);margin-top:2px}
+.qi-lbl{transition:color .2s}
+
+/* ═══════════════════════════════════════════
+   3. ABOUT
+═══════════════════════════════════════════ */
+#about{background:var(--paper)}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-media{position:relative}
+.am-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:var(--s4);display:block}
+.am-accent{
+  position:absolute;bottom:-24px;right:-24px;
+  width:44%;aspect-ratio:1;object-fit:cover;
+  border-radius:6px;border:5px solid var(--paper);box-shadow:var(--s3);
+}
+.am-badge{
+  position:absolute;top:24px;left:-18px;
+  background:var(--blue);color:#fff;
+  padding:16px 20px;border-radius:var(--r);text-align:center;box-shadow:var(--s4);
+}
+.am-badge .yr{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1}
+.am-badge .lb{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-top:5px}
+
+.mission-pull{
+  background:var(--blue-light);border-left:3px solid var(--blue);
+  padding:20px 24px;border-radius:0 var(--r) var(--r) 0;margin-bottom:28px;
+}
+.mission-pull blockquote{
+  font-family:'Playfair Display',serif;font-size:1.05rem;
+  font-style:italic;color:var(--ink-mid);line-height:1.75;
+}
+.mission-pull cite{display:block;margin-top:8px;font-style:normal;font-size:.7rem;color:var(--blue);font-weight:600;letter-spacing:.5px}
+.val-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vc{display:flex;gap:12px;padding:14px;background:var(--white);border-radius:var(--r);border:1px solid var(--border);transition:all .25s}
+.vc:hover{border-color:rgba(11,61,145,.25);box-shadow:var(--s2)}
+.vc-ic{width:32px;height:32px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vc-ic i{color:var(--blue);font-size:.75rem}
+.vc h5{font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:3px}
+.vc p{font-size:.7rem;color:var(--ink-ghost);line-height:1.55}
+
+/* ═══════════════════════════════════════════
+   4. NUMBERS / IMPACT
+═══════════════════════════════════════════ */
+#impact{
+  background:var(--blue);padding:70px 5%;
+  position:relative;overflow:hidden;
+}
+#impact::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=80') center/cover;
+  opacity:.05;
+}
+.impact-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.imp{padding:36px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.1);transition:background .2s}
+.imp:last-child{border-right:none}
+.imp:hover{background:rgba(255,255,255,.04)}
+.imp-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:#fff;line-height:1;margin-bottom:6px}
+.imp-num sup{font-size:1.4rem;vertical-align:top;margin-top:4px}
+.imp-lbl{font-size:.68rem;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase}
+
+/* ═══════════════════════════════════════════
+   5. SERVICES
+═══════════════════════════════════════════ */
+#services{background:var(--white)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.svc{
+  background:var(--white);padding:38px 30px;
+  position:relative;overflow:hidden;cursor:default;
+  transition:all .35s;
+}
+.svc:hover{background:var(--blue);z-index:2;transform:translateY(-2px);box-shadow:var(--s4)}
+.svc:hover .svc-t,.svc:hover .svc-p{color:#fff}
+.svc:hover .svc-pb{color:rgba(255,255,255,.65)}
+.svc:hover .svc-ic{background:rgba(255,255,255,.14)}
+.svc:hover .svc-ic i{color:#fff}
+.svc:hover .svc-n{color:rgba(255,255,255,.05)}
+.svc-n{position:absolute;bottom:-14px;right:16px;font-family:'Playfair Display',serif;font-size:5.5rem;font-weight:900;color:rgba(11,61,145,.04);line-height:1;user-select:none;transition:color .3s}
+.svc-ic{width:48px;height:48px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all .3s}
+.svc-ic i{color:var(--blue);font-size:1rem;transition:color .3s}
+.svc-t{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:600;color:var(--ink);margin-bottom:9px;transition:color .3s}
+.svc-pb{font-size:.78rem;color:var(--ink-soft);line-height:1.7;transition:color .3s}
+
+/* ═══════════════════════════════════════════
+   6. DEPARTMENTS
+═══════════════════════════════════════════ */
+#depts{background:var(--off)}
+.depts-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.dtab{padding:7px 18px;border-radius:100px;font-size:.76rem;font-weight:500;border:1.5px solid var(--border);color:var(--ink-soft);background:transparent;transition:all .2s;cursor:pointer}
+.dtab.on,.dtab:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.depts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dc{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:all .3s;cursor:pointer}
+.dc:hover{transform:translateY(-4px);box-shadow:var(--s3);border-color:rgba(11,61,145,.2)}
+.dc-img{height:140px;overflow:hidden;position:relative}
+.dc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dc:hover .dc-img img{transform:scale(1.06)}
+.dc-pill{position:absolute;top:10px;left:10px;background:var(--blue);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dc-pill i{font-size:.7rem}
+.dc-body{padding:16px 18px}
+.dc h4{font-size:.87rem;font-weight:600;color:var(--ink);margin-bottom:5px}
+.dc p{font-size:.73rem;color:var(--ink-ghost);line-height:1.58}
+
+/* ═══════════════════════════════════════════
+   7. WHY CHOOSE US
+═══════════════════════════════════════════ */
+#why{background:var(--paper)}
+.why-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.why-vis{position:relative}
+.why-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;box-shadow:var(--s4);display:block}
+.why-float{position:absolute;bottom:-14px;right:-14px;background:var(--blue);color:#fff;padding:18px 22px;border-radius:var(--r);box-shadow:var(--s4);text-align:center}
+.why-float .big{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1}
+.why-float .sm{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-top:4px}
+.why-items{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.wi{display:flex;gap:16px;padding:20px;background:var(--white);border-radius:var(--r);border:1px solid var(--border);transition:all .3s}
+.wi:hover{border-color:rgba(11,61,145,.2);box-shadow:var(--s2)}
+.wi-num{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--blue);flex-shrink:0;line-height:1;padding-top:2px;min-width:28px}
+.wi h5{font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.wi p{font-size:.76rem;color:var(--ink-ghost);line-height:1.65}
+
+/* ═══════════════════════════════════════════
+   8. OUR DOCTORS / TEAM
+═══════════════════════════════════════════ */
+#team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.team-card{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:all .3s;cursor:pointer;background:var(--white)}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--s3)}
+.team-img{height:220px;overflow:hidden;position:relative;background:var(--off)}
+.team-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.team-card:hover .team-img img{transform:scale(1.04)}
+.team-body{padding:18px}
+.team-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:3px}
+.team-role{font-size:.72rem;font-weight:500;color:var(--blue);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.team-p{font-size:.73rem;color:var(--ink-ghost);line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   9. PATIENT JOURNEY
+═══════════════════════════════════════════ */
+#journey{background:var(--blue);padding:100px 5%;position:relative;overflow:hidden}
+#journey::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:50px 50px}
+#journey .h2{color:#fff}
+#journey .eyebrow::before{background:rgba(255,255,255,.4)}
+#journey .eyebrow span{color:rgba(255,255,255,.7)}
+.journey-steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:52px}
+.jstep{padding:28px 20px 28px 24px;position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-right:none;transition:background .25s}
+.jstep:last-child{border-right:1px solid rgba(255,255,255,.08)}
+.jstep:hover{background:rgba(255,255,255,.08)}
+.jstep-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:rgba(255,255,255,.12);line-height:1;margin-bottom:14px}
+.jstep-ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.jstep-ic i{color:#fff;font-size:.95rem}
+.jstep h4{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:7px}
+.jstep p{font-size:.73rem;color:rgba(255,255,255,.55);line-height:1.65}
+.jstep-arrow{position:absolute;top:50%;right:-16px;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;z-index:1}
+.jstep-arrow i{color:rgba(255,255,255,.4);font-size:.7rem}
+.jstep:last-child .jstep-arrow{display:none}
+
+/* ═══════════════════════════════════════════
+   10. TESTIMONIALS
+═══════════════════════════════════════════ */
+#reviews{background:var(--off)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.rc{background:var(--white);padding:32px;border-radius:var(--r);border:1px solid var(--border);transition:all .3s;position:relative}
+.rc:hover{box-shadow:var(--s3);border-color:rgba(11,61,145,.15);transform:translateY(-3px)}
+.rc-qm{position:absolute;top:14px;left:22px;font-family:'Playfair Display',serif;font-size:4rem;color:var(--blue);opacity:.1;line-height:1;font-style:italic}
+.rc-stars{display:flex;gap:3px;margin-bottom:14px}
+.rc-stars i{color:var(--gold);font-size:.72rem}
+.rc-text{font-size:.84rem;line-height:1.82;color:var(--ink-soft);font-style:italic;margin-bottom:22px}
+.rc-person{display:flex;align-items:center;gap:12px}
+.rc-av{width:38px;height:38px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff;flex-shrink:0}
+.rc-name{font-size:.83rem;font-weight:600;color:var(--ink)}
+.rc-role{font-size:.68rem;color:var(--ink-ghost);margin-top:1px}
+
+/* ═══════════════════════════════════════════
+   11. GALLERY
+═══════════════════════════════════════════ */
+#gallery{background:var(--paper);padding:100px 5%}
+.gallery-label{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;margin-bottom:48px}
+.gallery-mosaic{
+  max-width:1200px;margin:0 auto;
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  grid-template-rows:260px 260px;
+  gap:8px;border-radius:6px;overflow:hidden;
+}
+.gi{position:relative;overflow:hidden;cursor:pointer}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.gi:hover img{transform:scale(1.06)}
+.gi.tall{grid-row:span 2}
+.gi-ov{position:absolute;inset:0;background:rgba(11,61,145,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.gi:hover .gi-ov{opacity:1}
+.gi-ov i{color:#fff;font-size:1.3rem}
+
+/* ═══════════════════════════════════════════
+   12. INSURANCE / PARTNERS
+═══════════════════════════════════════════ */
+#partners{background:var(--white);padding:70px 5%}
+.partners-inner{max-width:1200px;margin:0 auto}
+.partners-hd{text-align:center;margin-bottom:44px}
+.partners-hd p{font-size:.88rem;color:var(--ink-soft)}
+.partners-logos{
+  display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:center;gap:12px;
+}
+.partner-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;border-radius:var(--r);
+  border:1px solid var(--border);background:var(--off);
+  transition:all .2s;cursor:default;
+}
+.partner-chip:hover{border-color:rgba(11,61,145,.25);background:var(--blue-light);box-shadow:var(--s1)}
+.partner-chip i{color:var(--blue);font-size:1rem}
+.partner-chip span{font-size:.78rem;font-weight:600;color:var(--ink-mid)}
+
+/* ═══════════════════════════════════════════
+   13. NEWS / HEALTH TIPS
+═══════════════════════════════════════════ */
+#news{background:var(--off)}
+.news-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px;margin-top:52px}
+.news-card{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:all .3s;cursor:pointer}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--s3)}
+.nc-img{overflow:hidden;position:relative}
+.nc-img img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s}
+.news-card:hover .nc-img img{transform:scale(1.05)}
+.nc-cat{position:absolute;top:12px;left:12px;background:var(--blue);color:#fff;font-size:.63rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.news-card.featured .nc-img img{height:260px}
+.nc-body{padding:20px}
+.nc-date{font-size:.68rem;color:var(--ink-ghost);letter-spacing:.5px;margin-bottom:8px}
+.nc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:9px}
+.news-card.featured .nc-title{font-size:1.15rem}
+.nc-p{font-size:.76rem;color:var(--ink-soft);line-height:1.65}
+.nc-link{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--blue);margin-top:14px;transition:gap .2s}
+.nc-link:hover{gap:9px}
+
+/* ═══════════════════════════════════════════
+   14. FAQ
+═══════════════════════════════════════════ */
+#faq{background:var(--paper)}
+.faq-layout{max-width:900px;margin:52px auto 0}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;
+  padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:.9rem;font-weight:600;color:var(--ink);
+  cursor:pointer;background:none;border:none;transition:color .2s;
+}
+.faq-q:hover{color:var(--blue)}
+.faq-q i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;font-size:.7rem;color:var(--ink-ghost)}
+.faq-item.open .faq-q{color:var(--blue)}
+.faq-item.open .faq-q i{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:18px}
+.faq-a p{font-size:.85rem;color:var(--ink-soft);line-height:1.82;font-weight:300}
+
+/* ═══════════════════════════════════════════
+   15. APPOINTMENT
+═══════════════════════════════════════════ */
+#appt{background:var(--ink);position:relative;overflow:hidden}
+#appt::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1400&q=80') center/cover;opacity:.06}
+.appt-wrap{max-width:1200px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+#appt .eyebrow::before{background:rgba(255,255,255,.3)}
+#appt .eyebrow span{color:rgba(255,255,255,.6)}
+#appt .h2{color:#fff}
+#appt .lead{color:rgba(255,255,255,.48);margin-bottom:36px}
+.contact-stack{display:flex;flex-direction:column;gap:12px}
+.crow{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);transition:background .2s}
+.crow:hover{background:rgba(255,255,255,.07)}
+.cic{width:34px;height:34px;border-radius:50%;background:rgba(11,61,145,.5);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cic i{color:#93C5FD;font-size:.8rem}
+.crl{font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:3px}
+.crv{font-size:.86rem;color:rgba(255,255,255,.82);font-weight:500}
+.appt-form{background:#fff;padding:42px;border-radius:6px;box-shadow:var(--s4)}
+.appt-form h3{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+.appt-form>p{font-size:.78rem;color:var(--ink-ghost);margin-bottom:26px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
+.fg input,.fg select,.fg textarea{
+  padding:10px 13px;border:1.5px solid var(--border);
+  border-radius:var(--r);font-family:'Inter',sans-serif;
+  font-size:.84rem;color:var(--ink);background:var(--off);
+  outline:none;transition:border-color .2s,background .2s;appearance:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);background:#fff}
+.fg textarea{resize:none;min-height:72px}
+.fsub{
+  width:100%;padding:13px;background:var(--blue);color:#fff;
+  font-size:.77rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:var(--r);border:none;cursor:pointer;transition:background .25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.fsub:hover{background:var(--blue-mid)}
+
+/* ═══════════════════════════════════════════
+   16. FOOTER
+═══════════════════════════════════════════ */
+footer{background:#07090F;padding:80px 5% 0}
+.foot-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:52px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.05)}
+.fa-p{font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.8;margin-bottom:20px}
+.flogo-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.flogo-mark{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.flogo-mark img{width:22px;filter:brightness(0) invert(1)}
+.flogo-text strong{font-size:.88rem;font-weight:700;color:#fff;display:block}
+.flogo-text span{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(11,61,145,.8);color:#4A90D9}
+.fsoc{display:flex;gap:8px}
+.fsoc a{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.77rem;transition:all .2s}
+.fsoc a:hover{border-color:var(--blue);color:#93C5FD}
+.fc h5{font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:#4A90D9;margin-bottom:16px;font-weight:700}
+.fc li{margin-bottom:9px}
+.fc li a{font-size:.78rem;color:rgba(255,255,255,.35);transition:color .2s}
+.fc li a:hover{color:#fff}
+.fhr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.73rem}
+.fhr:first-child{padding-top:0}
+.fhr span:first-child{color:rgba(255,255,255,.38)}
+.fhr span:last-child{color:#4A90D9;font-weight:600}
+.fopen{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:rgba(27,122,74,.2);border:1px solid rgba(27,122,74,.3);padding:5px 12px;border-radius:100px;font-size:.66rem;color:#4ADE80;font-weight:600}
+.fopen::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:pulse-dot 2s infinite}
+.foot-btm{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:14px;flex-wrap:wrap}
+.foot-btm p,.foot-btm a{font-size:.7rem;color:rgba(255,255,255,.18)}
+.foot-btm a{transition:color .2s}
+.foot-btm a:hover{color:#4A90D9}
+.foot-btm-lnks{display:flex;gap:20px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:#fff;box-shadow:var(--s4);border-radius:var(--r);padding:16px 20px;border-left:4px solid var(--blue);max-width:260px;transform:translateY(16px);opacity:0;transition:all .4s;pointer-events:none}
+.toast.on{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast strong{display:block;font-size:.82rem;color:var(--ink);margin-bottom:3px}
+.toast p{font-size:.76rem;color:var(--ink-ghost)}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.sr.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1080px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .about-layout{grid-template-columns:1fr}
+  .about-media{display:none}
+  .why-layout{grid-template-columns:1fr}
+  .why-vis{display:none}
+  .appt-wrap{grid-template-columns:1fr}
+  .appt-info-col{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .impact-inner{grid-template-columns:repeat(3,1fr)}
+  .qbar-inner{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .journey-steps{grid-template-columns:repeat(3,1fr)}
+  .news-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .ubar,.nmenu,.nbtns{display:none}
+  .hbg{display:flex}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .depts-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .gi.tall{grid-row:span 1}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .journey-steps{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .sec{padding:70px 4%}
+  #hero{min-height:auto;padding:80px 4%}
+  .hero-actions{flex-direction:column}
+  .hero-kpis{gap:20px}
+  .svc-grid{grid-template-columns:1fr}
+  .depts-grid{grid-template-columns:1fr}
+  .qbar-inner{grid-template-columns:1fr 1fr}
+  .impact-inner{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr}
+  .journey-steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .gallery-mosaic{grid-template-columns:1fr;grid-template-rows:auto}
+  .gi img{height:220px}
+  .fr{grid-template-columns:1fr}
+  .appt-form{padding:26px 18px}
+  .sec-hd{flex-direction:column;align-items:flex-start;gap:10px}
+  .val-wrap{grid-template-columns:1fr}
+  .partners-logos{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ① UTILITY BAR -->
+<div class="ubar">
+  <div class="ubar-l">
+    <span><i class="fas fa-location-dot"></i> Stand 3631, Masotsha Ndlovu Way, Prospect, Harare</span>
+    <div class="ubar-divider"></div>
+    <span><i class="fas fa-clock"></i> Open 24 Hours · 7 Days a Week</span>
+  </div>
+  <div class="ubar-r">
+    <a href="tel:+2638677008063"><i class="fas fa-phone"></i> +263 8677 008063</a>
+    <div class="ubar-divider"></div>
+    <a href="mailto:info@mdhhealth.co.zw"><i class="fas fa-envelope"></i> info@mdhhealth.co.zw</a>
+    <div class="ubar-divider"></div>
+    <a href="https://www.facebook.com/MDHHEALTH/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+  </div>
+</div>
+
+<!-- ② NAVBAR -->
+<nav id="nav">
+  <a href="#hero" class="nlogo">
+    <div class="nlogo-mark">
+      <img src="logos.png" alt="MDH" onerror="this.style.display='none';this.nextSibling.style.display='block'">
+      <span class="fb" style="display:none">MD</span>
+    </div>
+    <div class="nlogo-words">
+      <strong>Mbuya Dorcas Hospital</strong>
+      <span>Harare · Zimbabwe</span>
+    </div>
+  </a>
+  <ul class="nmenu">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#depts">Departments</a></li>
+    <li><a href="#team">Our Doctors</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nbtns">
+    <a href="tel:+2638677008063" class="btn-emergency"><i class="fas fa-phone-volume"></i> Emergency</a>
+    <a href="#appt" class="btn-book"><i class="far fa-calendar-check"></i> Book Appointment</a>
+  </div>
+  <div class="hbg" onclick="openDrawer()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drw-bg" id="drw" onclick="bgClose(event)">
+  <div class="drw">
+    <button class="drw-x" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+    <a href="#hero" onclick="closeDrawer()">Home</a>
+    <a href="#about" onclick="closeDrawer()">About Us</a>
+    <a href="#services" onclick="closeDrawer()">Services</a>
+    <a href="#depts" onclick="closeDrawer()">Departments</a>
+    <a href="#team" onclick="closeDrawer()">Our Doctors</a>
+    <a href="#reviews" onclick="closeDrawer()">Reviews</a>
+    <a href="#news" onclick="closeDrawer()">Health News</a>
+    <a href="#faq" onclick="closeDrawer()">FAQ</a>
+    <div class="drw-btns">
+      <a href="tel:+2638677008063" class="btn-emergency" style="justify-content:center"><i class="fas fa-phone-volume"></i> Emergency Line</a>
+      <a href="#appt" onclick="closeDrawer()" class="btn-book" style="justify-content:center"><i class="far fa-calendar-check"></i> Book Appointment</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   1. HERO
+═══════════════════════════════════════════ -->
+<section id="hero" style="padding:0">
+  <div id="hero" style="position:relative;min-height:94vh;display:flex;align-items:center;overflow:hidden">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-img"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Zimbabwe's Premier Private Hospital</span>
+        </div>
+        <h1 class="hero-h1">
+          World-Class Care<br>
+          for <em>Every</em> Person —<br>
+          <span class="line3">Body, Soul & Spirit</span>
+        </h1>
+        <p class="hero-p">At Mbuya Dorcas Hospital, excellence in medicine meets genuine compassion. Founded by Archbishop Dr. Ezekiel Guti under ZAOGA FIF, we have served Harare since 2012 — 24 hours a day, 365 days a year.</p>
+        <div class="hero-actions">
+          <a href="#appt" class="btn-book"><i class="far fa-calendar-check"></i> Book Appointment</a>
+          <a href="#services" class="hero-btn-ghost"><i class="fas fa-arrow-right"></i> Explore Services</a>
+        </div>
+        <div class="hero-kpis">
+          <div class="kpi"><strong>12+</strong><span>Years of Excellence</span></div>
+          <div class="kpi"><strong>24/7</strong><span>Emergency Care</span></div>
+          <div class="kpi"><strong>10K+</strong><span>Lives Touched</span></div>
+          <div class="kpi"><strong>15+</strong><span>Specialists</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img class="hero-img-main" src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=900&q=85" alt="MDH Medical Team">
+        <div class="hero-card-float">
+          <div class="hcard-ic"><i class="fas fa-shield-heart"></i></div>
+          <div class="hcard-txt"><h4>ZAOGA FIF Founded</h4><p>Archbishop Dr. Ezekiel Guti</p></div>
+        </div>
+        <div class="hero-card-float2">
+          <div class="hc2-inner">
+            <div class="hc2-avs">
+              <div class="hc2-av">T</div>
+              <div class="hc2-av">R</div>
+              <div class="hc2-av">M</div>
+            </div>
+            <div class="hc2-txt">500+ patients this month<span>Across all departments</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   2. QUICK ACCESS BAR
+═══════════════════════════════════════════ -->
+<div class="qbar">
+  <div class="qbar-inner">
+    <div class="qitem" onclick="location.href='#appt'">
+      <div class="qi-ic"><i class="far fa-calendar-check"></i></div>
+      <div class="qi-txt qi-lbl"><h4>Book Appointment</h4><p>Schedule your visit</p></div>
+    </div>
+    <div class="qitem" onclick="location.href='tel:+2638677008063'">
+      <div class="qi-ic"><i class="fas fa-phone-volume"></i></div>
+      <div class="qi-txt qi-lbl"><h4>Emergency Line</h4><p>+263 8677 008063</p></div>
+    </div>
+    <div class="qitem" onclick="location.href='#depts'">
+      <div class="qi-ic"><i class="fas fa-hospital-user"></i></div>
+      <div class="qi-txt qi-lbl"><h4>Find a Department</h4><p>10+ specialist departments</p></div>
+    </div>
+    <div class="qitem" onclick="location.href='#team'">
+      <div class="qi-ic"><i class="fas fa-user-doctor"></i></div>
+      <div class="qi-txt qi-lbl"><h4>Our Doctors</h4><p>Meet our specialists</p></div>
+    </div>
+    <div class="qitem">
+      <div class="qi-ic"><i class="fas fa-location-dot"></i></div>
+      <div class="qi-txt qi-lbl"><h4>Find Us</h4><p>Waterfalls, Harare</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   3. ABOUT
+═══════════════════════════════════════════ -->
+<section id="about" class="sec">
+  <div class="sec-inner">
+    <div class="about-layout">
+      <div class="about-media sr">
+        <img class="am-img" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=700&q=85" alt="MDH Medical Team">
+        <img class="am-accent" src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=400&q=80" alt="Patient Care">
+        <div class="am-badge"><div class="yr">2012</div><div class="lb">Founded</div></div>
+      </div>
+      <div class="sr d1">
+        <div class="eyebrow"><span>Who We Are</span></div>
+        <h2 class="h2">A <em>Faith-Founded</em> Hospital Built to Restore</h2>
+        <p class="lead">Mbuya Dorcas Hospital was born from the vision of Archbishop Dr. Ezekiel Guti under the ZAOGA FIF Church — to bring excellent healthcare rooted in compassion to the people of Zimbabwe. We are located in Waterfalls, Harare, and are open 24 hours, 365 days a year.</p>
+        <div class="mission-pull">
+          <blockquote>"Providing quality healthcare services to the total man — spirit, soul and body — through our highly skilled, dedicated and experienced staff."</blockquote>
+          <cite>— Our Mission Statement</cite>
+        </div>
+        <div class="val-wrap">
+          <div class="vc"><div class="vc-ic"><i class="fas fa-star-of-life"></i></div><div><h5>Clinical Excellence</h5><p>Modern equipment, trained specialists, international standards.</p></div></div>
+          <div class="vc"><div class="vc-ic"><i class="fas fa-hands-holding-heart"></i></div><div><h5>Total Person Care</h5><p>Treating body, soul and spirit — not just the disease.</p></div></div>
+          <div class="vc"><div class="vc-ic"><i class="fas fa-eye"></i></div><div><h5>Radical Transparency</h5><p>Honest and open communication at every step of care.</p></div></div>
+          <div class="vc"><div class="vc-ic"><i class="fas fa-universal-access"></i></div><div><h5>Accessibility</h5><p>Serving all of Harare with fair, compassionate healthcare.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   4. IMPACT NUMBERS
+═══════════════════════════════════════════ -->
+<section id="impact">
+  <div class="impact-inner">
+    <div class="imp sr"><div class="imp-num">10K<sup>+</sup></div><div class="imp-lbl">Patients Treated</div></div>
+    <div class="imp sr d1"><div class="imp-num">15<sup>+</sup></div><div class="imp-lbl">Medical Specialists</div></div>
+    <div class="imp sr d2"><div class="imp-num">28</div><div class="imp-lbl">Patient Beds</div></div>
+    <div class="imp sr d3"><div class="imp-num">12<sup>+</sup></div><div class="imp-lbl">Years of Excellence</div></div>
+    <div class="imp sr d4"><div class="imp-num">24/7</div><div class="imp-lbl">Always Open</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   5. SERVICES
+═══════════════════════════════════════════ -->
+<section id="services" class="sec">
+  <div class="sec-inner">
+    <div class="sec-hd sr">
+      <div>
+        <div class="eyebrow"><span>What We Offer</span></div>
+        <h2 class="h2">Specialist <em>Medical Services</em></h2>
+      </div>
+      <p class="lead" style="max-width:340px;margin:0">Comprehensive care under one roof — from emergency to advanced surgery, 24 hours a day.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc sr d1"><div class="svc-n">01</div><div class="svc-ic"><i class="fas fa-heart-pulse"></i></div><h3 class="svc-t">Emergency & Casualty</h3><p class="svc-pb">24/7 emergency response, rapid triage, resuscitation facilities and specialist emergency physicians always ready.</p></div>
+      <div class="svc sr d2"><div class="svc-n">02</div><div class="svc-ic"><i class="fas fa-baby"></i></div><h3 class="svc-t">Maternity & Neonatal</h3><p class="svc-pb">Full prenatal, delivery and postnatal care. Dedicated neonatal ICU providing critical care for newborns.</p></div>
+      <div class="svc sr d3"><div class="svc-n">03</div><div class="svc-ic"><i class="fas fa-scalpel"></i></div><h3 class="svc-t">Surgical Theatre</h3><p class="svc-pb">Modern operating theatres for general, orthopaedic and neurosurgical procedures by certified surgeons.</p></div>
+      <div class="svc sr d1"><div class="svc-n">04</div><div class="svc-ic"><i class="fas fa-x-ray"></i></div><h3 class="svc-t">Radiology & Imaging</h3><p class="svc-pb">Digital X-ray and ultrasound for fast, accurate diagnostics and treatment planning.</p></div>
+      <div class="svc sr d2"><div class="svc-n">05</div><div class="svc-ic"><i class="fas fa-microscope"></i></div><h3 class="svc-t">Laboratory Services</h3><p class="svc-pb">Comprehensive diagnostics: haematology, chemistry, microbiology and pathology with rapid turnaround.</p></div>
+      <div class="svc sr d3"><div class="svc-n">06</div><div class="svc-ic"><i class="fas fa-person-walking-with-cane"></i></div><h3 class="svc-t">Physiotherapy</h3><p class="svc-pb">Expert rehabilitation to restore mobility, reduce chronic pain and rebuild quality of life after illness or injury.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   6. DEPARTMENTS
+═══════════════════════════════════════════ -->
+<section id="depts" class="sec" style="background:var(--off)">
+  <div class="sec-inner">
+    <div class="sec-hd sr">
+      <div><div class="eyebrow"><span>Our Departments</span></div><h2 class="h2">Comprehensive <em>Specialist Departments</em></h2></div>
+      <p class="lead" style="max-width:340px;margin:0">Each department is led by specialists with international-level training and experience.</p>
+    </div>
+    <div class="depts-tabs">
+      <button class="dtab on">All Departments</button>
+      <button class="dtab">Surgical</button>
+      <button class="dtab">Maternity</button>
+      <button class="dtab">Critical Care</button>
+      <button class="dtab">Diagnostics</button>
+    </div>
+    <div class="depts-grid">
+      <div class="dc sr d1"><div class="dc-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=500&q=80" alt="ICU"><div class="dc-pill"><i class="fas fa-heartbeat"></i></div></div><div class="dc-body"><h4>ICU / High Dependency Unit</h4><p>Round-the-clock critical care with intensivist specialists and advanced monitoring equipment.</p></div></div>
+      <div class="dc sr d2"><div class="dc-img"><img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=500&q=80" alt="Maternity"><div class="dc-pill"><i class="fas fa-baby-carriage"></i></div></div><div class="dc-body"><h4>Maternity Ward</h4><p>Safe, supported births with skilled midwives and specialist obstetricians.</p></div></div>
+      <div class="dc sr d3"><div class="dc-img"><img src="https://images.unsplash.com/photo-1587351021759-3e566b3db4f1?w=500&q=80" alt="Paeds"><div class="dc-pill"><i class="fas fa-child"></i></div></div><div class="dc-body"><h4>Paediatrics</h4><p>Dedicated children's ward with specialist paediatric care in a child-friendly environment.</p></div></div>
+      <div class="dc sr d4"><div class="dc-img"><img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?w=500&q=80" alt="Pharmacy"><div class="dc-pill"><i class="fas fa-pills"></i></div></div><div class="dc-body"><h4>Balm Pharmacy</h4><p>Fully stocked on-site pharmacy with expert pharmacist dispensing services.</p></div></div>
+      <div class="dc sr d1"><div class="dc-img"><img src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=500&q=80" alt="Surgery"><div class="dc-pill"><i class="fas fa-scalpel"></i></div></div><div class="dc-body"><h4>Theatre & Surgery</h4><p>Modern theatres for general, orthopaedic and neurosurgical procedures.</p></div></div>
+      <div class="dc sr d2"><div class="dc-img"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=500&q=80" alt="Wards"><div class="dc-pill"><i class="fas fa-bed-pulse"></i></div></div><div class="dc-body"><h4>Private & Semi-Private Wards</h4><p>Comfortable, dignified rooms designed for rest and full recovery.</p></div></div>
+      <div class="dc sr d3" style="background:var(--sky-pale)"><div class="dc-body" style="padding:26px 18px;padding-top:22px"><div class="dc-pill" style="position:static;margin-bottom:14px"><i class="fas fa-brain"></i></div><h4>Neurology & Neurosurgery</h4><p>Brain and nervous system diagnostics and surgical treatment by specialist neurosurgeons.</p></div></div>
+      <div class="dc sr d4" style="background:var(--sky-pale)"><div class="dc-body" style="padding:26px 18px;padding-top:22px"><div class="dc-pill" style="position:static;margin-bottom:14px"><i class="fas fa-bone"></i></div><h4>Orthopaedic Surgery</h4><p>Bone, joint and musculoskeletal repair, replacement and comprehensive rehabilitation.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   7. WHY CHOOSE MDH
+═══════════════════════════════════════════ -->
+<section id="why" class="sec">
+  <div class="sec-inner">
+    <div class="why-layout">
+      <div class="why-vis sr">
+        <img class="why-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=85" alt="MDH Staff">
+        <div class="why-float"><div class="big">A+</div><div class="sm">Patient Satisfaction</div></div>
+      </div>
+      <div class="sr d1">
+        <div class="eyebrow"><span>Why Choose MDH</span></div>
+        <h2 class="h2">More Than Medicine — <em>A Place of Restoration</em></h2>
+        <p class="lead">When you enter Mbuya Dorcas Hospital, you will receive expert medical care, genuine compassion and spiritual support. We don't just treat symptoms — we restore lives.</p>
+        <div class="why-items">
+          <div class="wi sr"><div class="wi-num">01</div><div><h5>9+ Medical Specialties Under One Roof</h5><p>Anaesthesiology, neurosurgery, paediatrics, orthopaedics, general surgery, gynaecology — all in one place so you never need to be referred elsewhere.</p></div></div>
+          <div class="wi sr d1"><div class="wi-num">02</div><div><h5>Fully Equipped ICU & Neonatal ICU</h5><p>Critical care monitoring for adults and vulnerable newborns, 24 hours a day, staffed by specialist intensivists and trained ICU nurses.</p></div></div>
+          <div class="wi sr d2"><div class="wi-num">03</div><div><h5>On-Site Balm Pharmacy</h5><p>No need to go anywhere for your medication. Our fully stocked in-house pharmacy is staffed by qualified pharmacists ready to serve you.</p></div></div>
+          <div class="wi sr d3"><div class="wi-num">04</div><div><h5>Faith-Based Holistic Healing</h5><p>As a ZAOGA FIF institution, we offer medical excellence alongside spiritual care and prayer — healing the total person.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   8. OUR DOCTORS
+═══════════════════════════════════════════ -->
+<section id="team" class="sec" style="background:var(--off)">
+  <div class="sec-inner">
+    <div class="sec-hd sr">
+      <div><div class="eyebrow"><span>Our Doctors</span></div><h2 class="h2">Meet Our <em>Specialist Team</em></h2></div>
+      <p class="lead" style="max-width:360px;margin:0">Our physicians bring international expertise and deep compassion to every patient encounter.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card sr d1">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Physician"></div>
+        <div class="team-body"><div class="team-name">Dr. A. Mutambo</div><div class="team-role">General Surgeon</div><p class="team-p">Board-certified general surgeon with 18+ years of surgical excellence and patient-centred care.</p></div>
+      </div>
+      <div class="team-card sr d2">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Dr. Paeds"></div>
+        <div class="team-body"><div class="team-name">Dr. F. Chigumira</div><div class="team-role">Paediatric Specialist</div><p class="team-p">Dedicated paediatrician with specialist training in neonatal and childhood critical care.</p></div>
+      </div>
+      <div class="team-card sr d3">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80" alt="Dr. OB"></div>
+        <div class="team-body"><div class="team-name">Dr. T. Nyamuda</div><div class="team-role">Obstetrician & Gynaecologist</div><p class="team-p">Expert in maternal-foetal medicine, specialising in high-risk pregnancies and safe deliveries.</p></div>
+      </div>
+      <div class="team-card sr d4">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Neuro"></div>
+        <div class="team-body"><div class="team-name">Dr. P. Ndlovu</div><div class="team-role">Neurologist</div><p class="team-p">Specialist neurologist with advanced training in brain and nervous system disorders and neurosurgery.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   9. PATIENT JOURNEY
+═══════════════════════════════════════════ -->
+<section id="journey">
+  <div class="sec-inner">
+    <div class="sr" style="text-align:center">
+      <div class="eyebrow" style="justify-content:center"><span>How It Works</span></div>
+      <h2 class="h2" style="text-align:center;color:#fff">Your <em style="color:#93C5FD">Journey</em> with Us</h2>
+      <p class="lead" style="max-width:500px;margin:12px auto 0;color:rgba(255,255,255,.5)">From your first contact to full recovery, we walk every step with you.</p>
+    </div>
+    <div class="journey-steps">
+      <div class="jstep sr d1">
+        <div class="jstep-num">01</div>
+        <div class="jstep-ic"><i class="far fa-calendar-check"></i></div>
+        <h4>Book or Walk In</h4>
+        <p>Book online, call us, or walk directly into our 24/7 casualty — we are always ready to receive you.</p>
+        <div class="jstep-arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="jstep sr d2">
+        <div class="jstep-num">02</div>
+        <div class="jstep-ic"><i class="fas fa-clipboard-list"></i></div>
+        <h4>Registration & Triage</h4>
+        <p>Swift, respectful registration and immediate triage by our experienced nursing team to assess your priority.</p>
+        <div class="jstep-arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="jstep sr d3">
+        <div class="jstep-num">03</div>
+        <div class="jstep-ic"><i class="fas fa-user-doctor"></i></div>
+        <h4>Specialist Consultation</h4>
+        <p>A dedicated specialist evaluates your condition thoroughly, orders diagnostics and develops your care plan.</p>
+        <div class="jstep-arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="jstep sr d4">
+        <div class="jstep-num">04</div>
+        <div class="jstep-ic"><i class="fas fa-stethoscope"></i></div>
+        <h4>Treatment & Care</h4>
+        <p>You receive personalised treatment — whether surgery, medication, therapy or specialist monitoring — with dignity.</p>
+        <div class="jstep-arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="jstep sr d4">
+        <div class="jstep-num">05</div>
+        <div class="jstep-ic"><i class="fas fa-heart"></i></div>
+        <h4>Recovery & Follow-Up</h4>
+        <p>We support your full recovery with follow-up appointments, rehabilitation and ongoing medical guidance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   10. TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section id="reviews" class="sec" style="background:var(--off)">
+  <div class="sec-inner">
+    <div class="sr" style="text-align:center">
+      <div class="eyebrow" style="justify-content:center"><span>Patient Stories</span></div>
+      <h2 class="h2" style="text-align:center">Trusted by <em>Thousands</em> Across Zimbabwe</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="rc sr d1"><div class="rc-qm">"</div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="rc-text">The maternity staff were exceptional from the very first consultation through to delivery. They made me feel safe, heard and deeply cared for. My baby was born healthy and I have Mbuya Dorcas Hospital to thank for that.</p><div class="rc-person"><div class="rc-av">T</div><div><div class="rc-name">Tendai Moyo</div><div class="rc-role">Maternity Patient, Harare</div></div></div></div>
+      <div class="rc sr d2"><div class="rc-qm">"</div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="rc-text">When my son was in a serious accident, the casualty team responded within minutes. The surgical team was absolutely professional and skilled. He made a full recovery. Without MDH, I would have lost my son.</p><div class="rc-person"><div class="rc-av">P</div><div><div class="rc-name">Pastor Chikwanda</div><div class="rc-role">Patient Family, Harare</div></div></div></div>
+      <div class="rc sr d3"><div class="rc-qm">"</div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p class="rc-text">I have visited many hospitals in Zimbabwe. Mbuya Dorcas stands in a completely different category — the cleanliness, the specialist knowledge, the humanity. This is how every hospital should operate.</p><div class="rc-person"><div class="rc-av">R</div><div><div class="rc-name">Rutendo Sithole</div><div class="rc-role">General Patient, Waterfalls</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   11. GALLERY
+═══════════════════════════════════════════ -->
+<section id="gallery" style="background:var(--paper);padding:100px 5%">
+  <div class="sec-inner">
+    <div class="gallery-label sr">
+      <div class="eyebrow" style="justify-content:center"><span>Our Facility</span></div>
+      <h2 class="h2" style="text-align:center">A Healing <em>Environment</em></h2>
+    </div>
+    <div class="gallery-mosaic">
+      <div class="gi tall sr"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&q=85" alt="Hospital"><div class="gi-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gi sr d1"><img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=500&q=80" alt="Ward"><div class="gi-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gi sr d2"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="Team"><div class="gi-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gi sr d3"><img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=500&q=80" alt="Equipment"><div class="gi-ov"><i class="fas fa-expand-alt"></i></div></div>
+      <div class="gi sr d4"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&q=80" alt="Care"><div class="gi-ov"><i class="fas fa-expand-alt"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   12. INSURANCE / PARTNERS
+═══════════════════════════════════════════ -->
+<section id="partners">
+  <div class="partners-inner">
+    <div class="partners-hd sr">
+      <div class="eyebrow" style="justify-content:center"><span>Medical Aid & Insurance</span></div>
+      <h2 class="h2" style="text-align:center;font-size:1.8rem">We Work With <em>All Major</em> Medical Aid Providers</h2>
+      <p>Present your medical aid card at reception — our admin team handles the rest.</p>
+    </div>
+    <div class="partners-logos sr">
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>CIMAS Medical Aid</span></div>
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>PSMAS</span></div>
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>First Mutual Health</span></div>
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>Fidelity Life</span></div>
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>Econet Life</span></div>
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>Nyaradzo</span></div>
+      <div class="partner-chip"><i class="fas fa-shield-halved"></i><span>CBZ Insurance</span></div>
+      <div class="partner-chip"><i class="fas fa-credit-card"></i><span>Private Pay</span></div>
+      <div class="partner-chip"><i class="fas fa-mobile-screen-button"></i><span>EcoCash Accepted</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   13. HEALTH NEWS / TIPS
+═══════════════════════════════════════════ -->
+<section id="news" class="sec" style="background:var(--off)">
+  <div class="sec-inner">
+    <div class="sec-hd sr">
+      <div><div class="eyebrow"><span>Health Resources</span></div><h2 class="h2">News & <em>Health Tips</em></h2></div>
+      <a href="#" style="font-size:.8rem;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:5px">View All Articles <i class="fas fa-arrow-right" style="font-size:.7rem"></i></a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card featured sr">
+        <div class="nc-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=700&q=80" alt="Health"><div class="nc-cat">Featured</div></div>
+        <div class="nc-body"><div class="nc-date">December 2024 · Maternal Health</div><div class="nc-title">Why Antenatal Care at a Specialist Facility Makes All the Difference</div><p class="nc-p">Early and consistent antenatal care dramatically reduces maternal and neonatal complications. Our maternity team explains what to expect and how MDH supports you every step of the way.</p><a href="#" class="nc-link">Read Article <i class="fas fa-arrow-right" style="font-size:.65rem"></i></a></div>
+      </div>
+      <div class="news-card sr d1">
+        <div class="nc-img"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80" alt="Tips"><div class="nc-cat">Wellness</div></div>
+        <div class="nc-body"><div class="nc-date">November 2024 · General Health</div><div class="nc-title">5 Signs You Should Visit the Emergency Room Immediately</div><p class="nc-p">Knowing when a symptom is a true emergency can save your life. Our emergency physicians share the warning signs you should never ignore.</p><a href="#" class="nc-link">Read Article <i class="fas fa-arrow-right" style="font-size:.65rem"></i></a></div>
+      </div>
+      <div class="news-card sr d2">
+        <div class="nc-img"><img src="https://images.unsplash.com/photo-1587351021759-3e566b3db4f1?w=400&q=80" alt="Children"><div class="nc-cat">Paediatrics</div></div>
+        <div class="nc-body"><div class="nc-date">October 2024 · Child Health</div><div class="nc-title">Your Child's Vaccination Schedule — Everything Parents Need to Know</div><p class="nc-p">Zimbabwe's national immunisation programme is one of the most important tools we have for protecting children. Our paediatric team walks you through every stage.</p><a href="#" class="nc-link">Read Article <i class="fas fa-arrow-right" style="font-size:.65rem"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   14. FAQ
+═══════════════════════════════════════════ -->
+<section id="faq" class="sec">
+  <div class="sec-inner">
+    <div class="sr" style="text-align:center">
+      <div class="eyebrow" style="justify-content:center"><span>Common Questions</span></div>
+      <h2 class="h2" style="text-align:center">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="faq-layout">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">Does Mbuya Dorcas Hospital accept walk-in patients? <i class="fas fa-plus"></i></button>
+        <div class="faq-a"><p>Yes. Our Emergency & Casualty department is open 24 hours a day, 7 days a week and accepts walk-in patients at any time. For non-emergency consultations, we recommend booking an appointment in advance to reduce your waiting time.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">Which medical aid providers does MDH accept? <i class="fas fa-plus"></i></button>
+        <div class="faq-a"><p>We accept all major medical aid providers in Zimbabwe including CIMAS, PSMAS, First Mutual Health, Fidelity Life, Econet Life and many others. We also accept private payment and EcoCash. Please bring your medical aid card to registration.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">Are private and semi-private wards available? <i class="fas fa-plus"></i></button>
+        <div class="faq-a"><p>Yes. We offer both private and semi-private ward accommodation to suit different patient needs and preferences. Our rooms are designed to provide comfort, dignity and a peaceful environment for recovery. Please enquire at reception for availability and rates.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">Is the pharmacy open at all times? <i class="fas fa-plus"></i></button>
+        <div class="faq-a"><p>Our on-site Balm Pharmacy operates 24 hours a day. We carry a comprehensive range of prescription and over-the-counter medications. A qualified pharmacist is always on duty to assist with dispensing, dosage guidance and any medication-related queries.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">How do I book an appointment with a specialist? <i class="fas fa-plus"></i></button>
+        <div class="faq-a"><p>You can book an appointment by filling in our online form on this website, calling us on +263 8677 008063, or visiting the hospital in person. Our reception team will match you with the appropriate specialist based on your condition and confirm your appointment date and time within 24 hours.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">What should I bring to my first appointment? <i class="fas fa-plus"></i></button>
+        <div class="faq-a"><p>Please bring your national ID or passport, your medical aid card (if applicable), any previous medical reports, prescriptions or test results, and a list of any current medications you are taking. If you are coming for a surgical consultation, please also bring any relevant imaging results such as X-rays or ultrasound scans.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   15. APPOINTMENT
+═══════════════════════════════════════════ -->
+<section id="appt" class="sec">
+  <div class="appt-wrap">
+    <div class="appt-info-col sr">
+      <div class="eyebrow"><span>Book Today</span></div>
+      <h2 class="h2">Your Health<br>Cannot <em>Wait.</em></h2>
+      <p class="lead">Our specialist team is ready for you. Fill in the form and we will contact you within 24 hours to confirm your appointment and guide you every step of the way.</p>
+      <div class="contact-stack">
+        <div class="crow"><div class="cic"><i class="fas fa-phone"></i></div><div><div class="crl">Emergency / General Line</div><div class="crv">+263 8677 008063</div></div></div>
+        <div class="crow"><div class="cic"><i class="fas fa-envelope"></i></div><div><div class="crl">Email</div><div class="crv">info@mdhhealth.co.zw</div></div></div>
+        <div class="crow"><div class="cic"><i class="fas fa-location-dot"></i></div><div><div class="crl">Physical Address</div><div class="crv">Stand 3631, Masotsha Ndlovu Way, Prospect, Harare</div></div></div>
+        <div class="crow"><div class="cic"><i class="fas fa-clock"></i></div><div><div class="crl">Opening Hours</div><div class="crv">Open 24 Hours · 7 Days · 365 Days a Year</div></div></div>
+        <div class="crow"><div class="cic"><i class="fab fa-whatsapp"></i></div><div><div class="crl">WhatsApp</div><div class="crv">+263 8677 008063</div></div></div>
+      </div>
+    </div>
+    <div class="appt-form sr d2">
+      <h3>Request an Appointment</h3>
+      <p>We'll confirm your booking within 24 hours.</p>
+      <div class="fr">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="e.g. Tendai"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="e.g. Moyo"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+263 77..."></div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="you@email.com"></div>
+      </div>
+      <div class="fg">
+        <label>Department / Service</label>
+        <select>
+          <option value="">Select a department...</option>
+          <option>General Consultation</option>
+          <option>Emergency & Casualty</option>
+          <option>Maternity & Neonatal</option>
+          <option>Surgical Services</option>
+          <option>Paediatrics</option>
+          <option>ICU / High Dependency Unit</option>
+          <option>Radiology & Imaging</option>
+          <option>Laboratory Services</option>
+          <option>Physiotherapy</option>
+          <option>Neurology / Neurosurgery</option>
+          <option>Orthopaedic Surgery</option>
+          <option>Balm Pharmacy</option>
+        </select>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Preferred Date</label><input type="date"></div>
+        <div class="fg"><label>Preferred Time</label><input type="time"></div>
+      </div>
+      <div class="fg"><label>Message / Notes</label><textarea placeholder="Briefly describe your condition or any special requirements..."></textarea></div>
+      <button class="fsub" onclick="submitAppt()"><i class="far fa-calendar-check"></i> Confirm Appointment Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+   16. FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-about">
+      <div class="flogo-row">
+        <div class="flogo-mark"><img src="logos.png" alt="MDH" onerror="this.style.display='none'"></div>
+        <div class="flogo-text"><strong>Mbuya Dorcas Hospital</strong><span>Harare · Zimbabwe</span></div>
+      </div>
+      <p class="fa-p">Providing world-class healthcare to the total person — body, soul and spirit — since 2012. A ZAOGA FIF institution founded by Archbishop Dr. Ezekiel Guti to serve the people of Zimbabwe with excellence.</p>
+      <div class="fsoc">
+        <a href="https://www.facebook.com/MDHHEALTH/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/2638677008063" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:info@mdhhealth.co.zw"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="fc">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#depts">Departments</a></li>
+        <li><a href="#team">Our Doctors</a></li>
+        <li><a href="#reviews">Patient Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#appt">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Key Services</h5>
+      <ul>
+        <li><a href="#services">Emergency & Casualty</a></li>
+        <li><a href="#services">Maternity Ward</a></li>
+        <li><a href="#services">Surgical Theatre</a></li>
+        <li><a href="#services">ICU / HDU</a></li>
+        <li><a href="#services">Paediatrics</a></li>
+        <li><a href="#services">Radiology</a></li>
+        <li><a href="#services">Laboratory</a></li>
+        <li><a href="#services">Balm Pharmacy</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Opening Hours</h5>
+      <div class="fhr"><span>Monday – Friday</span><span>24hrs Open</span></div>
+      <div class="fhr"><span>Saturday</span><span>24hrs Open</span></div>
+      <div class="fhr"><span>Sunday</span><span>24hrs Open</span></div>
+      <div class="fhr"><span>Public Holidays</span><span>24hrs Open</span></div>
+      <div class="fopen">Currently Open</div>
+      <p style="font-size:.72rem;color:rgba(255,255,255,.28);line-height:1.65;margin-top:14px"><i class="fas fa-location-dot" style="color:#4A90D9;margin-right:5px"></i>Stand 3631, Masotsha Ndlovu Way, Prospect, Harare, Zimbabwe</p>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p>&copy; 2024 Mbuya Dorcas Hospital. All rights reserved. A ZAOGA FIF Institution.</p>
+    <div class="foot-btm-lnks">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="mailto:info@mdhhealth.co.zw">info@mdhhealth.co.zw</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <strong><i class="fas fa-check-circle" style="color:var(--blue);margin-right:5px"></i> Appointment Submitted</strong>
+  <p>We'll contact you within 24 hours to confirm.</p>
+</div>
+
+<script>
+/* Navbar shadow */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('shadow',window.scrollY>10);
+  // Active nav link
+  let cur='';
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(window.scrollY>=s.offsetTop-140)cur=s.id;
+  });
+  document.querySelectorAll('.nmenu a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+
+/* Mobile drawer */
+function openDrawer(){document.getElementById('drw').classList.add('open');document.body.style.overflow='hidden'}
+function closeDrawer(){document.getElementById('drw').classList.remove('open');document.body.style.overflow=''}
+function bgClose(e){if(e.target===document.getElementById('drw'))closeDrawer()}
+
+/* Department tabs */
+document.querySelectorAll('.dtab').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.dtab').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+/* FAQ accordion */
+function toggleFAQ(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+/* Toast */
+function submitAppt(){
+  const t=document.getElementById('toast');
+  t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),4500);
+}
+
+/* Scroll reveal */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}
+  });
+},{threshold:0.07});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
